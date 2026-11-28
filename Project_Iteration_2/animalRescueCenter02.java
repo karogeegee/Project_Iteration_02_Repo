@@ -1,7 +1,16 @@
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.util.Scanner;
+
+
+
 public class animalRescueCenter02 {
 
 	public static void main(String[] args) {
+		
+		displayOverview();
 		
 		Animal animal1 = new Animal("Max", "Cat", 15, 3.1);
 		Animal animal2 = new Animal("Filip", "Dog", 32, 6.3);
@@ -12,7 +21,28 @@ public class animalRescueCenter02 {
 		kCenter.addAnimal(animal2);
 		kCenter.addAnimal(animal3);
 		
-		displayOverview();
+		try {
+			kCenter.writeAnimalsToFile(kCenter.getRescueName() + ".txt");
+		} catch (FileNotFoundException e) 
+		{
+			System.out.println("Error: File cannot be created");
+		}
+		
+		
+		String fileName = "rescue2.txt";
+		try 
+		{
+			System.out.println("Reading file: " + fileName);
+			RescueCenter rescue2 = new RescueCenter("Second Chance Rescue", 4);
+			
+			rescueSetUp(fileName, rescue2);
+			
+		} 
+		catch (FileNotFoundException exception) 
+		{
+			System.out.println("Error: Unable to find file " + fileName);
+		}
+		
 		
 		displayProgramSummary(kCenter);
 		
@@ -21,6 +51,25 @@ public class animalRescueCenter02 {
 	}
 	
 	
+	public static void rescueSetUp(String fileName, RescueCenter rescue2) throws FileNotFoundException
+	{
+		File inputFile = new File(fileName);
+		Scanner fileScanner = new Scanner(inputFile);
+		
+		while (fileScanner.hasNext()) 
+		{
+			String name = fileScanner.next();
+			String species = fileScanner.next();
+			double weight = fileScanner.nextDouble();
+			double dailyAmount = fileScanner.nextDouble();
+			
+			Animal animal = new Animal(name, species, weight, dailyAmount);
+			rescue2.addAnimal(animal);
+		}
+		fileScanner.close();
+	}
+
+
 	public static void displayOverview() 
 	{
 		System.out.println("**************************************");
@@ -59,7 +108,7 @@ public class animalRescueCenter02 {
 		System.out.printf("Total weekly food required: %.2f cups\n", kCenter.calculateTotalWeeklyFood());
 		System.out.printf("Average daily food amount: %.2f cups\n", kCenter.calculateAverageDailyFood());
 		System.out.println("Animals at or above the average daily food amount: ");
-		kCenter.displayAnimalsAtOrAboveAverageDailyFood();
+		kCenter.displayAnimalsAtOrAboveAverageDailyFood(kCenter.calculateAverageDailyFood());
 		
 	}
 }
@@ -239,16 +288,49 @@ class RescueCenter
 	}
 	
 	/** Method for displaying animals at or above the average daily food amount */
-	public void displayAnimalsAtOrAboveAverageDailyFood() 
+	public void displayAnimalsAtOrAboveAverageDailyFood(double average) 
 	{
 		int difference = animals.length - animalCount;
 		
 		for (int index = 0; index < animals.length - difference; index ++) 
 		{
-			if (animals[index].getDailyAmount() >= calculateAverageDailyFood())
+			if (animals[index].getDailyAmount() >= average)
 			{
 				System.out.printf("- %s: %.2f cups \n", animals[index].getName(), animals[index].getDailyAmount());
 			}
 		}
+	}
+	
+	/** Method for writing animals and the amount of animals at or above average
+	 *  daily amount to a file */
+	public void writeAnimalsToFile (String fileName) throws FileNotFoundException 
+	{
+		int difference = animals.length - animalCount;
+		
+		try 
+		{
+			PrintWriter writer = new PrintWriter(fileName);
+			for (int index = 0; index < animals.length - difference; index++) 
+			{
+				writer.printf("%s %s %.1f %.2f\n", animals[index].getName(), animals[index].getSpecies(), animals[index].getWeight(), animals[index].getDailyAmount());
+			}
+			
+			writer.println(" ");
+			writer.printf("Animals at or above the average daily food amount of %.2f: ", calculateAverageDailyFood());
+			for (int index = 0; index < animals.length - difference; index++) 
+			{
+				if (animals[index].getDailyAmount() >= calculateAverageDailyFood())
+				{
+					System.out.printf("- %s: %.2f cups \n", animals[index].getName(), animals[index].getDailyAmount());
+				}
+			}
+			
+			
+			writer.close();
+		} catch (FileNotFoundException e)
+		{
+			System.out.println("Error: Unable to create or write to file.");
+		}
+		
 	}
 }
