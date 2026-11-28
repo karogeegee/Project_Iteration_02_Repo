@@ -16,13 +16,13 @@ public class animalRescueCenter02 {
 		Animal animal2 = new Animal("Filip", "Dog", 32, 6.3);
 		Animal animal3 = new Animal("Emile", "Bird", 4.2, 1.54);
 		
-		RescueCenter kgCenter = new RescueCenter("KCenter", 3);
-		kgCenter.addAnimal(animal1);
-		kgCenter.addAnimal(animal2);
-		kgCenter.addAnimal(animal3);
+		RescueCenter kCenter = new RescueCenter("KCenter", 3);
+		kCenter.addAnimal(animal1);
+		kCenter.addAnimal(animal2);
+		kCenter.addAnimal(animal3);
 		
 		try {
-			kgCenter.writeAnimalsToFile(kgCenter.getRescueName() + ".txt");
+			kCenter.writeAnimalsToFile(kCenter.getRescueName() + ".txt");
 		} catch (FileNotFoundException e) 
 		{
 			System.out.println("Error: File cannot be created");
@@ -36,6 +36,7 @@ public class animalRescueCenter02 {
 			RescueCenter rescue2 = new RescueCenter("Second Chance Rescue", 4);
 			
 			rescueSetUp(fileName, rescue2);
+			runAnalysis(rescue2);
 			
 		} 
 		catch (FileNotFoundException exception) 
@@ -44,10 +45,25 @@ public class animalRescueCenter02 {
 		}
 		
 		
-		displayProgramSummary(kgCenter);
+		displayProgramSummary(kCenter);
 		
 		
 
+	}
+
+
+	public static void displayOverview() 
+	{
+		System.out.println("**************************************");
+		System.out.println("        Animal Rescue Analysis");
+		System.out.println("**************************************");
+		System.out.println(" ");
+		System.out.println("In this program the system will:");
+		System.out.println("- Read animal information from a text file");
+		System.out.println("- Display each animal's weight category and weekly food");
+		System.out.println("- Calculate average daily and total weekly food");
+		System.out.println("- Write rescue information and analysis to a file");
+		System.out.println(" ");
 	}
 	
 	
@@ -69,36 +85,25 @@ public class animalRescueCenter02 {
 		fileScanner.close();
 	}
 
-
-	public static void displayOverview() 
+	
+	public static void runAnalysis (RescueCenter rescue2) throws FileNotFoundException
 	{
-		System.out.println("**************************************");
-		System.out.println("        Animal Rescue Analysis");
-		System.out.println("**************************************");
+		System.out.printf("\n======== %s Summary =========", rescue2.getRescueName());
 		System.out.println(" ");
-		System.out.println("In this program the system will:");
-		System.out.println("- Read animal information from a text file");
-		System.out.println("- Display each animal's weight category and weekly food");
-		System.out.println("- Calculate average daily and total weekly food");
-		System.out.println("- Write rescue information and analysis to a file");
+		
 		System.out.println(" ");
+		
+		System.out.println("Rescue Name: " + rescue2.getRescueName());
+		System.out.println("Maximum amount of animals: " + rescue2.animals.length);
+		System.out.println("Current number of animals: "+ rescue2.getAnimalCount());
+		
+		System.out.println(" ");
+		
+		rescue2.displayAnimalResults();
 	}
-
 	
 	public static void displayProgramSummary(RescueCenter kCenter) 
 	{
-		System.out.printf("\n======== %s Summary =========", kCenter.getRescueName());
-		System.out.println(" ");
-		
-		System.out.println(" ");
-		
-		System.out.println("Rescue Name: " + kCenter.getRescueName());
-		System.out.println("Maximum amount of animals: " + kCenter.animals.length);
-		System.out.println("Current number of animals: "+ kCenter.getAnimalCount());
-		
-		System.out.println(" ");
-		
-		kCenter.displayAnimalResults();
 		
 		System.out.println(" ");
 		
@@ -316,12 +321,12 @@ class RescueCenter
 			}
 			
 			writer.println(" ");
-			writer.printf("Animals at or above the average daily food amount of %.2f: ", calculateAverageDailyFood());
+			writer.printf("Animals at or above the average daily food amount of %.2f\n", calculateAverageDailyFood());
 			for (int index = 0; index < animals.length - difference; index++) 
 			{
 				if (animals[index].getDailyAmount() >= calculateAverageDailyFood())
 				{
-					System.out.printf("- %s: %.2f cups \n", animals[index].getName(), animals[index].getDailyAmount());
+					writer.printf("- %s: %.2f cups \n", animals[index].getName(), animals[index].getDailyAmount());
 				}
 			}
 			
