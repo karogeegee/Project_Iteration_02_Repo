@@ -22,7 +22,7 @@ public class animalRescueCenter02 {
 		kCenter.addAnimal(animal3);
 		
 		try {
-			kCenter.writeAnimalsToFile(kCenter.getRescueName() + ".txt");
+			kCenter.writeAnimalsToFile("rescue1.txt");
 		} catch (FileNotFoundException e) 
 		{
 			System.out.println("Error: File cannot be created");
