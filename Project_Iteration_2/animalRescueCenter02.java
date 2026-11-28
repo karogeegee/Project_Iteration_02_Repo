@@ -16,13 +16,13 @@ public class animalRescueCenter02 {
 		Animal animal2 = new Animal("Filip", "Dog", 32, 6.3);
 		Animal animal3 = new Animal("Emile", "Bird", 4.2, 1.54);
 		
-		RescueCenter kCenter = new RescueCenter("KCenter", 3);
-		kCenter.addAnimal(animal1);
-		kCenter.addAnimal(animal2);
-		kCenter.addAnimal(animal3);
+		RescueCenter kgCenter = new RescueCenter("KCenter", 3);
+		kgCenter.addAnimal(animal1);
+		kgCenter.addAnimal(animal2);
+		kgCenter.addAnimal(animal3);
 		
 		try {
-			kCenter.writeAnimalsToFile(kCenter.getRescueName() + ".txt");
+			kgCenter.writeAnimalsToFile(kgCenter.getRescueName() + ".txt");
 		} catch (FileNotFoundException e) 
 		{
 			System.out.println("Error: File cannot be created");
@@ -44,7 +44,7 @@ public class animalRescueCenter02 {
 		}
 		
 		
-		displayProgramSummary(kCenter);
+		displayProgramSummary(kgCenter);
 		
 		
 
