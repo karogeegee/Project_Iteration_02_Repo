@@ -96,12 +96,9 @@ public class animalRescueCenter02 {
 	
 	public static void runAnalysis (RescueCenter rescue) throws FileNotFoundException
 	{
-		System.out.printf("======== %s Summary =========", rescue.getRescueName());
-		System.out.println(" ");
+		System.out.printf("======== %s Summary =========\n", rescue.getRescueName());
 		
-		System.out.println(" ");
-		
-		System.out.println("Rescue Name: " + rescue.getRescueName());
+		System.out.println("\nRescue Name: " + rescue.getRescueName());
 		System.out.println("Maximum amount of animals: " + rescue.animals.length);
 		System.out.println("Current number of animals: "+ rescue.getAnimalCount());
 		
@@ -112,8 +109,7 @@ public class animalRescueCenter02 {
 		System.out.println(" ");
 		
 		System.out.printf("======== %s Food Analysis ========\n", rescue.getRescueName());
-		System.out.println(" ");
-		System.out.println("Total amount of animals: " + rescue.animals.length);
+		System.out.println("\nTotal amount of animals: " + rescue.animals.length);
 		System.out.printf("Total weekly food required: %.2f cups\n", rescue.calculateTotalWeeklyFood());
 		System.out.printf("Average daily food amount: %.2f cups\n", rescue.calculateAverageDailyFood());
 		System.out.println("Animals at or above the average daily food amount: ");
@@ -323,13 +319,35 @@ class RescueCenter
 		try 
 		{
 			PrintWriter writer = new PrintWriter(fileName);
+			
+			writer.printf("======== %s Summary =========\n", getRescueName());
+			
+			writer.println("\nRescue Name: " + getRescueName());
+			writer.println("Maximum amount of animals: " + animals.length);
+			writer.println("Current number of animals: "+ getAnimalCount());
+			
+			writer.println(" ");
+			
 			for (int index = 0; index < animals.length - difference; index++) 
 			{
-				writer.printf("%s %s %.1f %.2f\n", animals[index].getName(), animals[index].getSpecies(), animals[index].getWeight(), animals[index].getDailyAmount());
+				writer.printf("------ Animal %d Summary ------\n", index + 1);
+				writer.println("Name: " + animals[index].getName());
+				writer.println("Species: "+ animals[index].getSpecies());
+				writer.printf("Weight: %.1f lbs \n", animals[index].getWeight());
+				writer.println("Weight Category: " + animals[index].determineWeightCategory());
+				writer.printf("Daily Food Amount: %.2f\n", animals[index].getDailyAmount());
+				writer.printf("Weekly food amount: %.2f\n", animals[index].calculateWeeklyFood());
+				
+				writer.println(" ");
 			}
 			
-			// separate loops for printing
 			writer.println(" ");
+			
+			writer.printf("======== %s Food Analysis ========\n", getRescueName());
+			writer.println("\nTotal amount of animals: " + animals.length);
+			writer.printf("Total weekly food required: %.2f cups\n", calculateTotalWeeklyFood());
+			writer.printf("Average daily food amount: %.2f cups\n", calculateAverageDailyFood());
+			
 			writer.printf("Animals at or above the average daily food amount of %.2f\n", calculateAverageDailyFood());
 			for (int index = 0; index < animals.length - difference; index++) 
 			{
@@ -338,8 +356,6 @@ class RescueCenter
 					writer.printf("- %s: %.2f cups \n", animals[index].getName(), animals[index].getDailyAmount());
 				}
 			}
-			
-			
 			
 			writer.close();
 		} catch (FileNotFoundException e)

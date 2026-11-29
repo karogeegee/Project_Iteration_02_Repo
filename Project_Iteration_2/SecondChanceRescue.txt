@@ -1,8 +1,47 @@
-Luna Dog 20.0 1.50
-Pip Bird 0.8 0.10
-Rex Dog 100.0 3.00
-Bella Cat 8.0 0.60
+======== Second Chance Rescue Summary =========
+
+Rescue Name: Second Chance Rescue
+Maximum amount of animals: 4
+Current number of animals: 4
  
+------ Animal 1 Summary ------
+Name: Luna
+Species: Dog
+Weight: 20.0 lbs 
+Weight Category: Medium
+Daily Food Amount: 1.50
+Weekly food amount: 10.50
+ 
+------ Animal 2 Summary ------
+Name: Pip
+Species: Bird
+Weight: 0.8 lbs 
+Weight Category: Small
+Daily Food Amount: 0.10
+Weekly food amount: 0.70
+ 
+------ Animal 3 Summary ------
+Name: Rex
+Species: Dog
+Weight: 100.0 lbs 
+Weight Category: Extra Large
+Daily Food Amount: 3.00
+Weekly food amount: 21.00
+ 
+------ Animal 4 Summary ------
+Name: Bella
+Species: Cat
+Weight: 8.0 lbs 
+Weight Category: Small
+Daily Food Amount: 0.60
+Weekly food amount: 4.20
+ 
+ 
+======== Second Chance Rescue Food Analysis ========
+
+Total amount of animals: 4
+Total weekly food required: 36.40 cups
+Average daily food amount: 1.30 cups
 Animals at or above the average daily food amount of 1.30
 - Luna: 1.50 cups 
 - Rex: 3.00 cups 
