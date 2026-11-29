@@ -17,6 +17,8 @@ public class animalRescueCenter02 {
 		
 		displayProgramSummary();
 		
+		
+		// test 1, using a file being made beforehand
 		String fileName = "rescue1.txt";
 		try 
 		{
@@ -34,10 +36,11 @@ public class animalRescueCenter02 {
 		{
 			System.out.println("Error: Unable to find file " + fileName);
 		}
+		// end of test 1
 		
 		System.out.println("___________________________________________\n");
 		
-		// 
+		// test 2, using a file given from instructor 
 		fileName = "rescue2.txt";
 		try 
 		{
@@ -55,8 +58,7 @@ public class animalRescueCenter02 {
 		{
 			System.out.println("Error: Unable to find file " + fileName);
 		}
-		
-
+		// end of test 2
 	}
 
 
@@ -74,7 +76,16 @@ public class animalRescueCenter02 {
 		System.out.println(" ");
 	}
 	
-	
+	/**
+	 * This method will read a file based on the string given on 'fileName'. Each line in the file is read and an
+	 * animal is created and added onto an element of the array of objects.
+	 * 
+	 * @param fileName:            String needed in order to find text file in project folder
+	 * @param rescue:             'RescueCenter' class object being passed to a method. The object is an array of objects 
+	 *                             and will be used to add an animal under the animal class. Which is then under an element of the array
+	 * @throws FileNotFoundException: Passing exception onto method, the actions are performed in method instead
+	 *                             of in the main method.
+	 */
 	public static void rescueSetUp(String fileName, RescueCenter rescue) throws FileNotFoundException
 	{
 		File inputFile = new File(fileName);
@@ -93,7 +104,15 @@ public class animalRescueCenter02 {
 		fileScanner.close();
 	}
 
-	
+	/** 
+	 * This method will display a summary of the analysis done in the program. Method displays overview of 
+	 *  the rescue center, summaries of each animal in the rescue center, and food analysis for rescue center.
+	 * 
+	 * @param rescue:            'RescueCenter' class object passed onto method. Object is needed in order to execute instance methods within
+	 *                           the class in order to display analysis for the rescue center.
+	 * @throws FileNotFoundException: Passing exception handling onto method, the actions are performed in method instead
+	 *                           of in the main method.
+	 */
 	public static void runAnalysis (RescueCenter rescue) throws FileNotFoundException
 	{
 		System.out.printf("======== %s Summary =========\n", rescue.getRescueName());
@@ -121,7 +140,12 @@ public class animalRescueCenter02 {
 	}
 	
 }
+// End of public class
 
+/**
+ *  Class for an individual animal and its traits (instance variables). Class will be needed for the 
+ *  other class ('RescueCenter') and its instance methods.
+ */
 class Animal
 {
 	/** Instance variables (properties) of the object */
@@ -209,8 +233,13 @@ class Animal
 		System.out.printf("Weekly food amount: %.2f", calculateWeeklyFood());
 	}
 }
+// End of 'Animal' Class
 
 
+/**
+ *  Class for holding multiple animals ('Animal' class objects) and performing methods that cannot be
+ *  performed in the 'Animal' class.
+ */
 class RescueCenter 
 {
 	private String rescueName;
@@ -256,14 +285,17 @@ class RescueCenter
 	/** Method for displaying current animals */
 	public void displayAnimalResults() 
 	{
+		/*
+		 *  For this method and other methods in this class onward, the variable 'difference' is to be used
+		 *  in a situation if 'animalCount' does not match with 'animals' array length ('maxAnimals').
+		 */
 		int difference = animals.length - animalCount;
 		for (int index = 0; index < animals.length - difference; index ++) 
 		{
 			System.out.printf("------ Animal %d Summary ------ \n", index + 1);
 			
 			animals[index].displayAnimalAnalysis();
-			System.out.println(" ");
-			System.out.println(" ");
+			System.out.println("\n");
 		}
 	}
 	
@@ -310,8 +342,8 @@ class RescueCenter
 		}
 	}
 	
-	/** Method for writing animals and the amount of animals at or above average
-	 *  daily amount to a file */
+	/** Method for writing the complete rescue analysis for a rescue center 
+	 *  onto a file. */
 	public void writeAnimalsToFile (String fileName) throws FileNotFoundException 
 	{
 		int difference = animals.length - animalCount;
@@ -321,13 +353,15 @@ class RescueCenter
 			PrintWriter writer = new PrintWriter(fileName);
 			
 			writer.printf("======== %s Summary =========\n", getRescueName());
-			
 			writer.println("\nRescue Name: " + getRescueName());
 			writer.println("Maximum amount of animals: " + animals.length);
 			writer.println("Current number of animals: "+ getAnimalCount());
 			
 			writer.println(" ");
 			
+			/* Animal summary has to be entered manually since method 'displayAnimalResults' wont be able to be
+			 * written in the newly created file.
+			 */
 			for (int index = 0; index < animals.length - difference; index++) 
 			{
 				writer.printf("------ Animal %d Summary ------\n", index + 1);
@@ -348,6 +382,10 @@ class RescueCenter
 			writer.printf("Total weekly food required: %.2f cups\n", calculateTotalWeeklyFood());
 			writer.printf("Average daily food amount: %.2f cups\n", calculateAverageDailyFood());
 			
+			/*
+			 * Similar to the previous loop, method 'displayAnimalsAtOrAboveAverageDailyFood' cannot be used here
+			 * due to the writer not being able to writer the method onto the file.
+			 */
 			writer.printf("Animals at or above the average daily food amount of %.2f\n", calculateAverageDailyFood());
 			for (int index = 0; index < animals.length - difference; index++) 
 			{
@@ -358,10 +396,12 @@ class RescueCenter
 			}
 			
 			writer.close();
-		} catch (FileNotFoundException e)
+		} 
+		catch (FileNotFoundException e)
 		{
 			System.out.println("Error: Unable to create or write to file.");
 		}
 		
 	}
 }
+// End of 'RescueCenter' class
