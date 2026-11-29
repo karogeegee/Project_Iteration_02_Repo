@@ -37,16 +37,13 @@ public class animalRescueCenter02 {
 			
 			rescueSetUp(fileName, rescue2);
 			runAnalysis(rescue2);
+			displayProgramSummary(rescue2);
 			
 		} 
 		catch (FileNotFoundException exception) 
 		{
 			System.out.println("Error: Unable to find file " + fileName);
 		}
-		
-		
-		displayProgramSummary(kCenter);
-		
 		
 
 	}

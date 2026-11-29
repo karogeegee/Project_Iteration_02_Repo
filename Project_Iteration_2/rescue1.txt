@@ -1,0 +1,6 @@
+Max Cat 15.0 3.10
+Filip Dog 32.0 6.30
+Emile Bird 4.2 1.54
+ 
+Animals at or above the average daily food amount of 3.65
+- Filip: 6.30 cups 
