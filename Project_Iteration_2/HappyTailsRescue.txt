@@ -1,0 +1,38 @@
+======== Happy Tails Rescue Summary =========
+
+Rescue Name: Happy Tails Rescue
+Maximum amount of animals: 5
+Current number of animals: 3
+ 
+------ Animal 1 Summary ------
+Name: Max
+Species: Cat
+Weight: 15.0 lbs 
+Weight Category: Small
+Daily Food Amount: 3.10
+Weekly food amount: 21.70
+ 
+------ Animal 2 Summary ------
+Name: Filip
+Species: Dog
+Weight: 32.0 lbs 
+Weight Category: Medium
+Daily Food Amount: 6.30
+Weekly food amount: 44.10
+ 
+------ Animal 3 Summary ------
+Name: Emile
+Species: Bird
+Weight: 4.2 lbs 
+Weight Category: Small
+Daily Food Amount: 1.54
+Weekly food amount: 10.78
+ 
+ 
+======== Happy Tails Rescue Food Analysis ========
+
+Total amount of animals: 5
+Total weekly food required: 76.58 cups
+Average daily food amount: 3.65 cups
+Animals at or above the average daily food amount of 3.65
+- Filip: 6.30 cups 

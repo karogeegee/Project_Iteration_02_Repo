@@ -24,7 +24,7 @@ public class animalRescueCenter02 {
 		{
 			System.out.println("\nReading file: " + fileName);
 			System.out.println(" ");
-			RescueCenter rescue = new RescueCenter("kCenter", 3);
+			RescueCenter rescue = new RescueCenter("Happy Tails Rescue", 5);
 			
 			rescueSetUp(fileName, rescue);
 			runAnalysis(rescue);
@@ -46,7 +46,7 @@ public class animalRescueCenter02 {
 		{
 			System.out.println("\nReading file: " + fileName);
 			System.out.println(" ");
-			RescueCenter rescue = new RescueCenter("Second Chance Rescue", 4);
+			RescueCenter rescue = new RescueCenter("Second Chance Rescue", 3);
 			
 			rescueSetUp(fileName, rescue);
 			runAnalysis(rescue);
@@ -135,8 +135,11 @@ public class animalRescueCenter02 {
 		rescue.displayAnimalsAtOrAboveAverageDailyFood(rescue.calculateAverageDailyFood());
 		System.out.println(" ");
 		
+		
 		String outputFileName = rescue.getRescueName().replace(" ", "") + ".txt";
 		rescue.writeAnimalsToFile(outputFileName);
+		
+		
 	}
 	
 }
@@ -278,7 +281,8 @@ class RescueCenter
 		}
 		else 
 		{
-			System.out.println("Error: Cannot add " + animals[animalCount].getName());
+			System.out.printf("%s is full cannot add no more than %d animals\n", rescueName, animals.length);
+			System.out.println(" ");
 		}
 	}
 	
@@ -394,6 +398,7 @@ class RescueCenter
 					writer.printf("- %s: %.2f cups \n", animals[index].getName(), animals[index].getDailyAmount());
 				}
 			}
+			
 			
 			writer.close();
 		} 

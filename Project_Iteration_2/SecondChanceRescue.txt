@@ -1,8 +1,8 @@
 ======== Second Chance Rescue Summary =========
 
 Rescue Name: Second Chance Rescue
-Maximum amount of animals: 4
-Current number of animals: 4
+Maximum amount of animals: 3
+Current number of animals: 3
  
 ------ Animal 1 Summary ------
 Name: Luna
@@ -28,20 +28,11 @@ Weight Category: Extra Large
 Daily Food Amount: 3.00
 Weekly food amount: 21.00
  
------- Animal 4 Summary ------
-Name: Bella
-Species: Cat
-Weight: 8.0 lbs 
-Weight Category: Small
-Daily Food Amount: 0.60
-Weekly food amount: 4.20
- 
  
 ======== Second Chance Rescue Food Analysis ========
 
-Total amount of animals: 4
-Total weekly food required: 36.40 cups
-Average daily food amount: 1.30 cups
-Animals at or above the average daily food amount of 1.30
-- Luna: 1.50 cups 
+Total amount of animals: 3
+Total weekly food required: 32.20 cups
+Average daily food amount: 1.53 cups
+Animals at or above the average daily food amount of 1.53
 - Rex: 3.00 cups 
