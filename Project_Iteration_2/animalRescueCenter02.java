@@ -118,7 +118,7 @@ public class animalRescueCenter02 {
 		System.out.printf("======== %s Summary =========\n", rescue.getRescueName());
 		
 		System.out.println("\nRescue Name: " + rescue.getRescueName());
-		System.out.println("Maximum amount of animals: " + rescue.animals.length);
+		System.out.println("Maximum amount of animals: " + rescue.getAnimalCount());
 		System.out.println("Current number of animals: "+ rescue.getAnimalCount());
 		
 		System.out.println(" ");
@@ -382,7 +382,7 @@ class RescueCenter
 			writer.println(" ");
 			
 			writer.printf("======== %s Food Analysis ========\n", getRescueName());
-			writer.println("\nTotal amount of animals: " + animals.length);
+			writer.println("\nTotal amount of animals: " + getAnimalCount());
 			writer.printf("Total weekly food required: %.2f cups\n", calculateTotalWeeklyFood());
 			writer.printf("Average daily food amount: %.2f cups\n", calculateAverageDailyFood());
 			

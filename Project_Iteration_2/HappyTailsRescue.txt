@@ -31,7 +31,7 @@ Weekly food amount: 10.78
  
 ======== Happy Tails Rescue Food Analysis ========
 
-Total amount of animals: 5
+Total amount of animals: 3
 Total weekly food required: 76.58 cups
 Average daily food amount: 3.65 cups
 Animals at or above the average daily food amount of 3.65
